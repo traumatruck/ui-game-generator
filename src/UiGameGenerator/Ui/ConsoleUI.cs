@@ -126,22 +126,11 @@ public class ConsoleUI
     {
         Console.WriteLine();
         Console.WriteLine($"=== {concept.Title} ===");
-        Console.WriteLine(concept.OneLinePitch);
+        if (!string.IsNullOrWhiteSpace(concept.OneLinePitch))
+        {
+            Console.WriteLine(concept.OneLinePitch);
+        }
         Console.WriteLine(concept.ShortDescription);
-        Console.WriteLine();
-        PrintBucket("Core patterns", concept.CorePatterns);
-        PrintBucket("Rules & genres", concept.RulesGenres);
-        PrintBucket("UI metaphors", concept.UiMetaphors);
-        PrintBucket("Time structures", concept.TimeStructures);
-        PrintBucket("Progressions", concept.Progressions);
-        PrintBucket("Tones", concept.Tones);
-        PrintBucket("Domain themes", concept.DomainThemes);
-        PrintBucket("Activity themes", concept.ActivityThemes);
-    }
-
-    private static void PrintBucket(string name, IEnumerable<string> values)
-    {
-        Console.WriteLine($"{name}: {string.Join(", ", values)}");
     }
 
     private static void PrintTagList(IReadOnlyList<TagDefinition> tags)

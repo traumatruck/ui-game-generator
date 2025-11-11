@@ -14,34 +14,36 @@ public class ConceptFormatter
 
     public (string Title, string OneLine, string ShortDescription) BuildNarrative(ResolvedSelections selections)
     {
-        var tone = Pick(selections.Tones).Label;
-        var rules = Pick(selections.RulesGenres).Label;
-        var domain = Pick(selections.DomainThemes).Label;
-        var activity = Pick(selections.ActivityThemes).Label;
-        var ui = Pick(selections.UiMetaphors).Label;
-        var time = Pick(selections.TimeStructures).Label;
-        var progression = Pick(selections.Progressions).Label;
-        var patternList = Humanize(selections.CorePatterns.Select(t => t.Label));
+        var tone = Pick(selections.Tones);
+        var rules = Pick(selections.RulesGenres);
+        var domain = Pick(selections.DomainThemes);
+        var activity = Pick(selections.ActivityThemes);
+        var ui = Pick(selections.UiMetaphors);
+        var time = Pick(selections.TimeStructures);
+        var progression = Pick(selections.Progressions);
 
         var titleTemplates = new[]
         {
-            $"{tone} {rules} in a {domain}",
-            $"{domain}: {activity} Manager",
-            $"{tone} {activity} Ops",
-            $"{rules} of the {domain}"
+            $"{tone.Label} {rules.Label} in {domain.Label}",
+            $"{domain.Label}: {activity.Label} Manager",
+            $"{tone.Label} {activity.Label} Operations",
+            $"{rules.Label} of the {domain.Label}"
         };
         var title = titleTemplates[_random.Next(titleTemplates.Length)];
 
-        var oneLine = $"A {tone.ToLowerInvariant()} take on {rules.ToLowerInvariant()} where players handle {activity.ToLowerInvariant()} inside a {domain.ToLowerInvariant()} using {patternList.ToLowerInvariant()}.";
+        var oneLine = string.Empty;
 
         var sb = new StringBuilder();
-        sb.Append($"Players operate through a {ui.ToLowerInvariant()} interface while juggling {time.ToLowerInvariant()} pacing and {progression.ToLowerInvariant()} progression.");
-        sb.Append(' ');
-        sb.Append($"The core experience leans on {Humanize(selections.CorePatterns.Select(p => p.Description)).ToLowerInvariant()}.");
-        sb.Append(' ');
-        sb.Append($"Expect {Humanize(selections.ActivityThemes.Select(t => t.Description)).ToLowerInvariant()} against the backdrop of {Humanize(selections.DomainThemes.Select(t => t.Description)).ToLowerInvariant()}.");
+        WriteSection(sb, "Primary work", selections.ActivityThemes);
+        WriteSection(sb, "Core mechanics", selections.CorePatterns);
+        WriteSection(sb, "Rules & genre", new[] { rules });
+        WriteSection(sb, "Interface", new[] { ui });
+        WriteSection(sb, "Time structure", new[] { time });
+        WriteSection(sb, "Progression", new[] { progression });
+        WriteSection(sb, "Tone", new[] { tone });
+        WriteSection(sb, "Domain focus", selections.DomainThemes);
 
-        return (title, oneLine, sb.ToString());
+        return (title, oneLine, sb.ToString().Trim());
     }
 
     private TagDefinition Pick(IReadOnlyList<TagDefinition> tags) => tags[_random.Next(tags.Count)];
@@ -56,5 +58,32 @@ public class ConceptFormatter
             2 => $"{list[0]} and {list[1]}",
             _ => string.Join(", ", list.Take(list.Count - 1)) + $", and {list.Last()}"
         };
+    }
+
+    private static void WriteSection(StringBuilder sb, string heading, IEnumerable<TagDefinition> tags)
+    {
+        var list = tags.Where(t => t is not null).ToList();
+        if (list.Count == 0)
+        {
+            return;
+        }
+
+        sb.AppendLine($"{heading}:");
+        foreach (var tag in list)
+        {
+            var desc = string.IsNullOrWhiteSpace(tag.Description) ? null : Clean(tag.Description);
+            sb.AppendLine(desc is null ? $"- {tag.Label}" : $"- {tag.Label}: {desc}");
+        }
+        sb.AppendLine();
+    }
+
+    private static string Clean(string value)
+    {
+        var v = (value ?? string.Empty).Trim();
+        while (v.EndsWith('.') || v.EndsWith('!') || v.EndsWith('?') || v.EndsWith(';') || v.EndsWith(':'))
+        {
+            v = v[..^1].TrimEnd();
+        }
+        return v;
     }
 }

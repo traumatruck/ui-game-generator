@@ -50,8 +50,11 @@ public class ConceptExporter
         var sb = new StringBuilder();
         sb.AppendLine($"# {concept.Title}");
         sb.AppendLine();
-        sb.AppendLine(concept.OneLinePitch);
-        sb.AppendLine();
+        if (!string.IsNullOrWhiteSpace(concept.OneLinePitch))
+        {
+            sb.AppendLine(concept.OneLinePitch);
+            sb.AppendLine();
+        }
         sb.AppendLine(concept.ShortDescription);
         sb.AppendLine();
         WriteBucket(sb, "Core patterns", concept.CorePatterns);

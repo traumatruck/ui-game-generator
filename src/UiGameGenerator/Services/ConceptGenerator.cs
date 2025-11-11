@@ -19,7 +19,7 @@ public class ConceptGenerator
     {
         var resolved = new ResolvedSelections
         {
-            CorePatterns = PickRandom(_catalog.CorePatterns, 1, 2),
+            CorePatterns = PickRandom(_catalog.CorePatterns, 1, 1),
             RulesGenres = PickRandom(_catalog.RulesGenres, 1, 1),
             UiMetaphors = PickRandom(_catalog.UiMetaphors, 1, 1),
             TimeStructures = PickRandom(_catalog.TimeStructures, 1, 1),
@@ -36,7 +36,7 @@ public class ConceptGenerator
     {
         var resolved = new ResolvedSelections
         {
-            CorePatterns = Resolve(_catalog.CorePatterns, selections.CorePatterns, 1, 2),
+            CorePatterns = Resolve(_catalog.CorePatterns, selections.CorePatterns, 1, 1),
             RulesGenres = Resolve(_catalog.RulesGenres, selections.RulesGenres, 1, 1),
             UiMetaphors = Resolve(_catalog.UiMetaphors, selections.UiMetaphors, 1, 1),
             TimeStructures = Resolve(_catalog.TimeStructures, selections.TimeStructures, 1, 1),

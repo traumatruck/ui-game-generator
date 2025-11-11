@@ -94,6 +94,51 @@
       "id": "INFORMATION_GATHERING",
       "label": "Information gathering",
       "description": "Request reports, ask questions, and act based on new data."
+    },
+    {
+      "id": "CONSTRAINT_SATISFACTION",
+      "label": "Constraint satisfaction",
+      "description": "Satisfy hard constraints while optimizing soft preferences."
+    },
+    {
+      "id": "SET_PACKING",
+      "label": "Set packing",
+      "description": "Choose non-overlapping sets to maximize total value."
+    },
+    {
+      "id": "NETWORK_BUILDING",
+      "label": "Network building",
+      "description": "Connect nodes to enable flow, bonuses, or synergies."
+    },
+    {
+      "id": "LOAD_BALANCING",
+      "label": "Load balancing",
+      "description": "Distribute work across limited workers, machines, or lanes."
+    },
+    {
+      "id": "SIGNAL_DECODING",
+      "label": "Signal decoding",
+      "description": "Interpret noisy logs, telemetry, or ciphers for meaning."
+    },
+    {
+      "id": "AUCTION_BIDDING",
+      "label": "Auction bidding",
+      "description": "Compete via bids under budget and information constraints."
+    },
+    {
+      "id": "CRAFTING_ALCHEMY",
+      "label": "Crafting and alchemy",
+      "description": "Combine components with properties to produce targeted outputs."
+    },
+    {
+      "id": "SPATIAL_REASONING",
+      "label": "Spatial reasoning",
+      "description": "Fit shapes or layouts on grids with adjacency rules."
+    },
+    {
+      "id": "DEDUCTION_SOCIAL",
+      "label": "Social deduction",
+      "description": "Infer hidden roles or intentions from limited signals."
     }
   ],
   "rulesGenres": [
@@ -196,6 +241,41 @@
       "id": "OFFICE_JOB_SIM",
       "label": "Office job sim",
       "description": "Handle email, tickets, and metrics in an office environment."
+    },
+    {
+      "id": "TOWER_DEFENSE_MENU",
+      "label": "Tower defense (menu)",
+      "description": "Waves and placements resolved through lists and timings."
+    },
+    {
+      "id": "AUTOBATTLER_TEXT",
+      "label": "Text autobattler",
+      "description": "Compose squads and watch simulated rounds via logs."
+    },
+    {
+      "id": "HEIST_PLANNER",
+      "label": "Heist planner",
+      "description": "Plan roles, tools, and timelines, then simulate execution."
+    },
+    {
+      "id": "QUIZ_TRIVIA_SHOW",
+      "label": "Quiz/trivia show",
+      "description": "Rounds of questions with lifelines, wagers, and streaks."
+    },
+    {
+      "id": "WORD_PUZZLE_SERIES",
+      "label": "Word puzzle series",
+      "description": "Daily-style anagrams, crosswords, and ciphers in sets."
+    },
+    {
+      "id": "PROGRAMMING_PUZZLE_SIM",
+      "label": "Programming puzzle sim",
+      "description": "Solve tasks by assembling operations or pseudo-code blocks."
+    },
+    {
+      "id": "BUSINESS_SIM_LEDGER",
+      "label": "Business sim (ledger)",
+      "description": "Spreadsheet-heavy modeling of P&L, cashflow, and KPIs."
     }
   ],
   "uiMetaphors": [
@@ -258,6 +338,31 @@
       "id": "IN_UNIVERSE_SOFTWARE",
       "label": "In-universe software",
       "description": "The entire game happens inside one fictional app or tool."
+    },
+    {
+      "id": "KANBAN_BOARD",
+      "label": "Kanban board",
+      "description": "Columns of cards moving across workflow stages."
+    },
+    {
+      "id": "WHITEBOARD",
+      "label": "Whiteboard",
+      "description": "Sticky notes, clusters, and arrows representing ideas and tasks."
+    },
+    {
+      "id": "EMAIL_INBOX",
+      "label": "Email inbox",
+      "description": "Triage messages, labels, filters, and threads."
+    },
+    {
+      "id": "BLUEPRINT_EDITOR",
+      "label": "Blueprint editor",
+      "description": "Node graphs and components assembled into systems."
+    },
+    {
+      "id": "CONTROL_TOWER_CONSOLE",
+      "label": "Control tower console",
+      "description": "Strips, timelines, and queues with alerts and handoffs."
     }
   ],
   "timeStructures": [
@@ -305,6 +410,26 @@
       "id": "REALTIME_TIMER_LIGHT",
       "label": "Light realtime timers",
       "description": "Occasional timed prompts or deadlines; mostly relaxed pacing."
+    },
+    {
+      "id": "REALTIME_WITH_PAUSE",
+      "label": "Realtime with pause",
+      "description": "Continuous time with the ability to pause to plan."
+    },
+    {
+      "id": "COOLDOWN_QUEUES",
+      "label": "Cooldown queues",
+      "description": "Actions enter cooldowns and resolve asynchronously over time."
+    },
+    {
+      "id": "SEASONAL_YEARS",
+      "label": "Seasonal years",
+      "description": "Play proceeds through seasons and annual reviews."
+    },
+    {
+      "id": "SHIFT_SCHEDULING_CYCLE",
+      "label": "Shift scheduling cycle",
+      "description": "Discrete shifts with handover windows and fatigue."
     }
   ],
   "progressions": [
@@ -367,6 +492,26 @@
       "id": "LEGACY_GENERATIONAL",
       "label": "Legacy/generational",
       "description": "Each generation or run affects the starting state of the next."
+    },
+    {
+      "id": "REPUTATION_LADDERS",
+      "label": "Reputation ladders",
+      "description": "Earn standing with factions to unlock services and perks."
+    },
+    {
+      "id": "ANTHOLOGY_EPISODES",
+      "label": "Anthology episodes",
+      "description": "Standalone episodes sharing mechanics but new casts and settings."
+    },
+    {
+      "id": "CONTRACT_TIERS",
+      "label": "Contract tiers",
+      "description": "Progress by qualifying for higher-value contracts with requirements."
+    },
+    {
+      "id": "COLLECTION_MUSEUM",
+      "label": "Collection museum",
+      "description": "Fill exhibits that confer bonuses and story snippets."
     }
   ],
   "tones": [
@@ -419,6 +564,26 @@
       "id": "PARANOID",
       "label": "Paranoid",
       "description": "Anxious and distrustful tone; threats may be hidden."
+    },
+    {
+      "id": "WHIMSICAL",
+      "label": "Whimsical",
+      "description": "Playful, quirky tone with lighthearted surprises."
+    },
+    {
+      "id": "SATIRICAL",
+      "label": "Satirical",
+      "description": "Humor that critiques systems, institutions, or norms."
+    },
+    {
+      "id": "COSMIC_HORROR",
+      "label": "Cosmic horror",
+      "description": "Inscrutable forces and dread beyond human comprehension."
+    },
+    {
+      "id": "MELANCHOLIC",
+      "label": "Melancholic",
+      "description": "Bittersweet tone focused on loss, memory, and quiet reflection."
     }
   ],
   "domainThemes": [
@@ -551,6 +716,56 @@
       "id": "MUSEUM_ARCHIVE",
       "label": "Museum/archive",
       "description": "Curation, preservation, and exhibitions."
+    },
+    {
+      "id": "RESTAURANT_SERVICE",
+      "label": "Restaurant/service",
+      "description": "Front-of-house, kitchens, menus, and reviews."
+    },
+    {
+      "id": "THEME_PARK",
+      "label": "Theme park",
+      "description": "Rides, queues, staffing, and guest satisfaction."
+    },
+    {
+      "id": "AIR_TRAFFIC_CONTROL",
+      "label": "Air traffic control",
+      "description": "Runways, flight strips, separations, and handoffs."
+    },
+    {
+      "id": "POSTAL_SERVICE",
+      "label": "Postal service",
+      "description": "Sorting centers, routes, and service levels."
+    },
+    {
+      "id": "MINING_OPERATION",
+      "label": "Mining operation",
+      "description": "Extraction, haulage, safety, and reclamation."
+    },
+    {
+      "id": "ENERGY_GRID",
+      "label": "Energy grid",
+      "description": "Generation, transmission, balancing, and outages."
+    },
+    {
+      "id": "OPEN_SOURCE_PROJECT",
+      "label": "Open-source project",
+      "description": "Issues, PRs, releases, and community governance."
+    },
+    {
+      "id": "ARCHAEOLOGY_EXPEDITION",
+      "label": "Archaeology expedition",
+      "description": "Sites, digs, permits, and artifact handling."
+    },
+    {
+      "id": "WILDLIFE_CONSERVATION",
+      "label": "Wildlife conservation",
+      "description": "Habitats, tracking, poaching, and biodiversity goals."
+    },
+    {
+      "id": "DISASTER_RESPONSE",
+      "label": "Disaster response",
+      "description": "Logistics, triage, shelters, and recovery coordination."
     }
   ],
   "activityThemes": [
@@ -623,6 +838,76 @@
       "id": "EMERGENCY_DISPATCH",
       "label": "Emergency dispatch",
       "description": "Routing police, fire, or medical units to incidents."
+    },
+    {
+      "id": "RECRUITING_HIRING",
+      "label": "Recruiting/hiring",
+      "description": "Sourcing candidates, interviews, and offers under constraints."
+    },
+    {
+      "id": "PROCUREMENT",
+      "label": "Procurement",
+      "description": "Sourcing, bids, contracts, and vendor management."
+    },
+    {
+      "id": "BUDGETING_FINANCE",
+      "label": "Budgeting/finance",
+      "description": "Allocations, forecasts, and cost controls."
+    },
+    {
+      "id": "FORENSICS_ANALYSIS",
+      "label": "Forensics analysis",
+      "description": "Chain-of-evidence, lab results, and hypothesis testing."
+    },
+    {
+      "id": "AUCTIONS_SALES",
+      "label": "Auctions/sales",
+      "description": "Lot valuation, bidding strategies, and settlements."
+    },
+    {
+      "id": "CRAFTING_MANUFACTURING",
+      "label": "Crafting/manufacturing",
+      "description": "Recipes, work orders, QA, and throughput."
+    },
+    {
+      "id": "CONSTRUCTION_PLANNING",
+      "label": "Construction planning",
+      "description": "Permits, schedules, dependencies, and inspections."
+    },
+    {
+      "id": "NAVIGATION_PILOTING",
+      "label": "Navigation/piloting",
+      "description": "Routes, fuel windows, and risk management."
+    },
+    {
+      "id": "SURVEILLANCE_MONITORING",
+      "label": "Surveillance/monitoring",
+      "description": "Alerts, thresholds, and anomaly response."
+    },
+    {
+      "id": "DIPLOMACY_LIAISON",
+      "label": "Diplomacy/liaison",
+      "description": "Talks, concessions, and relationship impacts."
+    },
+    {
+      "id": "QUARANTINE_CONTAINMENT",
+      "label": "Quarantine/containment",
+      "description": "Isolation, tracing, and resource bottlenecks."
+    },
+    {
+      "id": "PUBLIC_RELATIONS",
+      "label": "Public relations",
+      "description": "Messaging, crises, and stakeholder sentiment."
+    },
+    {
+      "id": "LEGAL_CASE_MGMT",
+      "label": "Legal case management",
+      "description": "Dockets, filings, deadlines, and discovery."
+    },
+    {
+      "id": "TRAINING_EDUCATION",
+      "label": "Training/education",
+      "description": "Curricula, assessments, and learning outcomes."
     }
   ]
 }
