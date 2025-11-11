@@ -1,0 +1,31 @@
+{
+  "Id": "concept-20240101010101001",
+  "Title": "Stoic Investigation in a Floating Market",
+  "OneLinePitch": "A stoic investigation sim where clerks unravel smuggling rings inside a floating market using scheduling and dossier-driven play.",
+  "ShortDescription": "Players operate through a ledgers-and-dossiers interface while juggling episodic pacing and milestone-driven progression. The core experience leans on layered deduction and procedural resource mazes. Expect smuggling crackdowns and city services upkeep against the backdrop of floating market intrigue and dockside diplomacy.",
+  "CorePatterns": [
+    "Investigation tree",
+    "Resource maze"
+  ],
+  "RulesGenres": [
+    "Detective logic"
+  ],
+  "UiMetaphors": [
+    "Ledgers & dossiers"
+  ],
+  "TimeStructures": [
+    "Episodic weeks"
+  ],
+  "Progressions": [
+    "Milestone tree"
+  ],
+  "Tones": [
+    "Stoic"
+  ],
+  "DomainThemes": [
+    "Floating market"
+  ],
+  "ActivityThemes": [
+    "Investigation/detective"
+  ]
+}
