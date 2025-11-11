@@ -10,5 +10,6 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Data/tags.json" />
+    <EmbeddedResource Include="Data/tagTraits.json" />
   </ItemGroup>
 </Project>

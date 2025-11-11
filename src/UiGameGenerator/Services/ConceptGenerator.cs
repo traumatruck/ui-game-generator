@@ -1,3 +1,4 @@
+using System.Linq;
 using UiGameGenerator.Models;
 
 namespace UiGameGenerator.Services;
@@ -17,16 +18,17 @@ public class ConceptGenerator
 
     public GameConcept GenerateRandomConcept()
     {
+        var context = new TraitContext();
         var resolved = new ResolvedSelections
         {
-            CorePatterns = PickRandom(_catalog.CorePatterns, 1, 1),
-            RulesGenres = PickRandom(_catalog.RulesGenres, 1, 1),
-            UiMetaphors = PickRandom(_catalog.UiMetaphors, 1, 1),
-            TimeStructures = PickRandom(_catalog.TimeStructures, 1, 1),
-            Progressions = PickRandom(_catalog.Progressions, 1, 1),
-            Tones = PickRandom(_catalog.Tones, 1, 1),
-            DomainThemes = PickRandom(_catalog.DomainThemes, 1, 2),
-            ActivityThemes = PickRandom(_catalog.ActivityThemes, 1, 2)
+            DomainThemes = SelectTags(_catalog.DomainThemes, null, 1, 2, context),
+            ActivityThemes = SelectTags(_catalog.ActivityThemes, null, 1, 2, context),
+            CorePatterns = SelectTags(_catalog.CorePatterns, null, 1, 1, context),
+            RulesGenres = SelectTags(_catalog.RulesGenres, null, 1, 1, context),
+            UiMetaphors = SelectTags(_catalog.UiMetaphors, null, 1, 1, context),
+            TimeStructures = SelectTags(_catalog.TimeStructures, null, 1, 1, context),
+            Progressions = SelectTags(_catalog.Progressions, null, 1, 1, context),
+            Tones = SelectTags(_catalog.Tones, null, 1, 1, context)
         };
 
         return BuildConcept(resolved);
@@ -34,16 +36,17 @@ public class ConceptGenerator
 
     public GameConcept GenerateConcept(TagSelections selections)
     {
+        var context = new TraitContext();
         var resolved = new ResolvedSelections
         {
-            CorePatterns = Resolve(_catalog.CorePatterns, selections.CorePatterns, 1, 1),
-            RulesGenres = Resolve(_catalog.RulesGenres, selections.RulesGenres, 1, 1),
-            UiMetaphors = Resolve(_catalog.UiMetaphors, selections.UiMetaphors, 1, 1),
-            TimeStructures = Resolve(_catalog.TimeStructures, selections.TimeStructures, 1, 1),
-            Progressions = Resolve(_catalog.Progressions, selections.Progressions, 1, 1),
-            Tones = Resolve(_catalog.Tones, selections.Tones, 1, 1),
-            DomainThemes = Resolve(_catalog.DomainThemes, selections.DomainThemes, 1, 2),
-            ActivityThemes = Resolve(_catalog.ActivityThemes, selections.ActivityThemes, 1, 2)
+            DomainThemes = SelectTags(_catalog.DomainThemes, selections.DomainThemes, 1, 2, context),
+            ActivityThemes = SelectTags(_catalog.ActivityThemes, selections.ActivityThemes, 1, 2, context),
+            CorePatterns = SelectTags(_catalog.CorePatterns, selections.CorePatterns, 1, 1, context),
+            RulesGenres = SelectTags(_catalog.RulesGenres, selections.RulesGenres, 1, 1, context),
+            UiMetaphors = SelectTags(_catalog.UiMetaphors, selections.UiMetaphors, 1, 1, context),
+            TimeStructures = SelectTags(_catalog.TimeStructures, selections.TimeStructures, 1, 1, context),
+            Progressions = SelectTags(_catalog.Progressions, selections.Progressions, 1, 1, context),
+            Tones = SelectTags(_catalog.Tones, selections.Tones, 1, 1, context)
         };
 
         return BuildConcept(resolved);
@@ -71,40 +74,82 @@ public class ConceptGenerator
         };
     }
 
-    private List<TagDefinition> Resolve(List<TagDefinition> source, List<TagDefinition>? requested, int min, int max)
+    private List<TagDefinition> SelectTags(List<TagDefinition> source, List<TagDefinition>? requested, int min, int max, TraitContext context)
     {
+        List<TagDefinition> resolved;
         if (requested is { Count: > 0 })
         {
-            return requested
+            resolved = requested
                 .GroupBy(t => t.Id, StringComparer.OrdinalIgnoreCase)
                 .Select(g => g.First())
                 .Take(max)
                 .ToList();
+            context.Include(resolved);
         }
-
-        return PickRandom(source, min, max);
+        else
+        {
+            resolved = PickWeighted(source, min, max, context);
+        }
+        return resolved;
     }
 
-    private List<TagDefinition> PickRandom(List<TagDefinition> source, int min, int max)
+    private List<TagDefinition> PickWeighted(List<TagDefinition> source, int min, int max, TraitContext context)
     {
         if (source.Count == 0)
         {
             return new List<TagDefinition>();
         }
 
-        var upper = Math.Min(max, source.Count);
+        var count = DetermineCount(source.Count, min, max);
+        var pool = new List<TagDefinition>(source);
+        var selections = new List<TagDefinition>();
+
+        for (var i = 0; i < count && pool.Count > 0; i++)
+        {
+            var pick = WeightedPick(pool, context);
+            selections.Add(pick);
+            pool.Remove(pick);
+        }
+
+        return selections;
+    }
+
+    private TagDefinition WeightedPick(List<TagDefinition> pool, TraitContext context)
+    {
+        var weights = pool
+            .Select(tag => new { Tag = tag, Weight = Math.Max(context.Score(tag), 0.01) })
+            .ToList();
+
+        var total = weights.Sum(w => w.Weight);
+        if (total <= 0)
+        {
+            return pool[_random.Next(pool.Count)];
+        }
+
+        var roll = _random.NextDouble() * total;
+        double cumulative = 0;
+        foreach (var entry in weights)
+        {
+            cumulative += entry.Weight;
+            if (roll <= cumulative)
+            {
+                return entry.Tag;
+            }
+        }
+
+        return weights.Last().Tag;
+    }
+
+    private int DetermineCount(int sourceCount, int min, int max)
+    {
+        var upper = Math.Min(max, sourceCount);
         var lower = Math.Min(min, upper);
         var count = lower == upper ? lower : _random.Next(lower, upper + 1);
         if (count == 0)
         {
-            count = Math.Min(1, source.Count);
+            count = Math.Min(1, sourceCount);
         }
 
-        return Shuffle(source).Take(count).ToList();
-    }
-
-    private IEnumerable<TagDefinition> Shuffle(IEnumerable<TagDefinition> source)
-    {
-        return source.OrderBy(_ => _random.Next());
+        return count;
     }
 }

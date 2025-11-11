@@ -44,4 +44,11 @@ public class ConceptGeneratorTests
         Assert.Equal(_catalog.CorePatterns.First().Label, concept.CorePatterns.Single());
         Assert.Equal(_catalog.DomainThemes.First().Label, concept.DomainThemes.Single());
     }
+
+    [Fact]
+    public void Traits_AreLoaded_ForKnownTags()
+    {
+        var demonCorp = _catalog.DomainThemes.First(tag => tag.Id == "DEMON_CORPORATION");
+        Assert.Contains("supernatural", demonCorp.Traits);
+    }
 }
